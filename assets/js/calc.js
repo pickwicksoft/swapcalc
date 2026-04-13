@@ -1,8 +1,11 @@
 function calcSwap() {
-	let ram = parseFloat(document.getElementById('ram-select').value);
+	let ram = parseFloat(document.getElementById('ram-input').value);
 	var checkBox = document.getElementById("hibernationChecker");
 	var useHibernation = checkBox.checked;
-	ram = Math.max(ram, 0.0);
+	if (isNaN(ram) || ram <= 0) {
+		document.getElementById('min-swap').innerHTML = '—';
+		return;
+	}
 	var swapSize = Math.round(Math.sqrt(ram));
 	if (useHibernation) {
 		swapSize += ram;

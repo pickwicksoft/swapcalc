@@ -21,7 +21,7 @@ body {
   font-family: 'Roboto Mono', monospace;
 }
 
-.swapcalc select {
+.swapcalc input[type="number"] {
   margin-bottom: 20px;
 }
 
@@ -29,7 +29,7 @@ body {
   font-family: 'Roboto Mono', monospace;
 }
 
-#ram-select {
+#ram-input {
   font-family: 'Roboto Mono', monospace;
 }
 
