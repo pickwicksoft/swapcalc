@@ -22,7 +22,23 @@
     <form class="text-center swapcalc">
         <h1>SwapCalc</h1>
         <p>Calculate how much Swap you need. For Linux &amp; macOS, with and without hibernation.</p>
-        <div class="form-floating"><input class="form-control" type="number" id="ram-input" min="1" step="1" value="8" oninput="calcSwap()"><label class="form-label" for="ram-input">Enter your Computer's RAM (GB)</label>
+        <div class="form-floating"><select class="form-select" id="ram-select" onchange="onRamSelectChange()">
+                <option value="1">1 GB</option>
+                <option value="2">2 GB</option>
+                <option value="3">3 GB</option>
+                <option value="4">4 GB</option>
+                <option value="6">6 GB</option>
+                <option value="8" selected="">8 GB</option>
+                <option value="12">12 GB</option>
+                <option value="16">16 GB</option>
+                <option value="24">24 GB</option>
+                <option value="32">32 GB</option>
+                <option value="64">64 GB</option>
+                <option value="128">128 GB</option>
+                <option value="custom">Custom</option>
+            </select><label class="form-label" for="ram-select">Select your Computer's RAM</label></div>
+        <div id="custom-ram-wrapper" class="form-floating d-none"><input class="form-control" type="number" id="ram-input" min="1" step="1" placeholder="Enter RAM in GB" oninput="calcSwap()"><label class="form-label" for="ram-input">Enter RAM in GB</label></div>
+        <div>
             <div class="form-check form-switch form-check-inline"><input class="form-check-input" type="checkbox" id="hibernationChecker" onchange="calcSwap()"><label class="form-check-label" for="hibernationChecker">With hibernation&nbsp;<svg xmlns="http://www.w3.org/2000/svg" width="1em" height="1em" fill="currentColor" viewBox="0 0 16 16" class="bi bi-info-circle" title="Hibernation is powering down a computer while retaining its state" data-bs-toggle="tooltip" data-bs-placement="top">
                         <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"></path>
                         <path d="m8.93 6.588-2.29.287-.082.38.45.083c.294.07.352.176.288.469l-.738 3.468c-.194.897.105 1.319.808 1.319.545 0 1.178-.252 1.465-.598l.088-.416c-.2.176-.492.246-.686.246-.275 0-.375-.193-.304-.533L8.93 6.588zM9 4.5a1 1 0 1 1-2 0 1 1 0 0 1 2 0z"></path>

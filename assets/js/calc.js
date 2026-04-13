@@ -1,5 +1,21 @@
+function onRamSelectChange() {
+	var select = document.getElementById('ram-select');
+	var customWrapper = document.getElementById('custom-ram-wrapper');
+	if (select.value === 'custom') {
+		customWrapper.classList.remove('d-none');
+	} else {
+		customWrapper.classList.add('d-none');
+	}
+	calcSwap();
+}
 function calcSwap() {
-	let ram = parseFloat(document.getElementById('ram-input').value);
+	var select = document.getElementById('ram-select');
+	var ram;
+	if (select.value === 'custom') {
+		ram = parseFloat(document.getElementById('ram-input').value);
+	} else {
+		ram = parseFloat(select.value);
+	}
 	var checkBox = document.getElementById("hibernationChecker");
 	var useHibernation = checkBox.checked;
 	if (isNaN(ram) || ram <= 0) {
